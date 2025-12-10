@@ -72,13 +72,14 @@ public class PlayerCombat : MonoBehaviour
         {
             int weaponTypeInt = (int)weaponData.type;
             AnimationController.SetWeaponType(weaponTypeInt);
+
             Debug.Log(weaponTypeInt);
             CurrentWeapon.Init(weaponData);
         }
 
         UpdateCombatState(weaponData);
     }
-     
+
     public void OnAttackInput()
     {
         _currentState?.OnAttackInput();

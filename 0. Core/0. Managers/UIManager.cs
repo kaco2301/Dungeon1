@@ -204,6 +204,8 @@ public class UIManager : MonoBehaviour
                     break;
 
                 case UILayer.Scene:
+                    // Scene UI(캐릭터창 등)는 단순히 토글하거나 켤 수 있음
+                    // 여기서는 단순히 켜는 것으로 구현하거나, 별도 로직 추가 가능
                     if (panel is UI_Scene scenePanel)
                     {
                         if (!scenePanel.IsOpen) scenePanel.Show();
@@ -213,6 +215,7 @@ public class UIManager : MonoBehaviour
                         panel.Show();
                     }
                     break;
+
                 default:
                     panel.Show();
                     break;
@@ -255,6 +258,10 @@ public class UIManager : MonoBehaviour
     private void HandleHideDialogue()
     {
         _modal.CloseCurrentModalPanel();
+
         _endedEvent.RaiseEvent();
     }
+
+
+    
 }

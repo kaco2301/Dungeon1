@@ -145,9 +145,11 @@ public class InventoryMediator : MonoBehaviour, IInventoryMediatorListener
             if (!itemToDrop.IsEmpty)
             {
                 Debug.Log($"[Mediator] ¿Â∫Ò ªË¡¶µ : {itemToDrop.item.Name}");
+
             }
         }
     }
+
 
     public void HandleDropOutside(UI_SlotBase sourceSlot)
     {

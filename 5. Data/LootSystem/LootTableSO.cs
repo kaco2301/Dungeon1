@@ -1,6 +1,7 @@
 using Kaco.UI.Inventory;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public enum LootCategory
@@ -42,20 +43,6 @@ public class LootTableSO : ScriptableObject
     public ItemSO GetItem(Dictionary<LootCategory, float> modifiers)
     {
         float totalWeight = 0f;
-
-        // 1. 전체 가중치 합 계산 (보정치 적용)
-        foreach (var entry in Entries)
-        {
-            float multiplier = 1f;
-            // 아이템에 카테고리가 있다고 가정 (없다면 ItemSO에 추가 필요)
-            // modifiers에 해당 카테고리가 있으면 배율 적용
-            if (modifiers != null && modifiers.TryGetValue(entry.Item.LootCategory, out float mod))
-            {
-                multiplier = mod;
-            }
-
-            totalWeight += entry.BaseWeight * multiplier;
-        }
 
         // 2. 랜덤 뽑기
         float randomValue = UnityEngine.Random.Range(0, totalWeight);

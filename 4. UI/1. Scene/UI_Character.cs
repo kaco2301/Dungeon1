@@ -53,6 +53,7 @@ public class UI_Character : UI_Scene, IItemContainer<RuntimeInventory>, IItemCon
                 _slotDict.Add(slot.EquipmentType, slot);
             }
         }
+
     }
 
     private void Start()

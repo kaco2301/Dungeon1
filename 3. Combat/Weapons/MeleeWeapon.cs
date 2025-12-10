@@ -25,6 +25,7 @@ public class MeleeWeapon : WeaponBase
     public override void EnableHit()
     {
         Debug.Log("<color=green>DAMAGE WINDOW OPENED (EnableHit called)</color>");
+
         if (MeleeData == null) return;
         
 

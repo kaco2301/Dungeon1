@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "ItemSO/MeleeWeaponSO", fileName = "New Melee Weapon")]
